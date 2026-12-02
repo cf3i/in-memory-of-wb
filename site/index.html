@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沃伦·巴菲特致股东与合伙人信全集（1956–2026）· 纪念典藏馆</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="window.WBApp.renderHome()">
+      <div class="brand-seal">WB</div>
+      <div>
+        <span class="brand-title">巴菲特七十年编年全集</span>
+        <span class="brand-sub">1956 – 2026 · 纪念典藏版</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" onclick="window.WBApp.toggleMobileNav()" title="目录" style="display:inline-flex">☰ 目录</button>
+      <button class="btn search-trigger" onclick="window.WBApp.openSearch()">
+        <span>🔍 检索信件与编年史...</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button class="btn" onclick="window.WBApp.toggleTheme()" title="切换日间/夜间模式">◐ 护眼</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <input id="sidebarFilter" class="sidebar-filter" type="text" placeholder="按年份、公司、主题筛选 101 篇..." />
+      </div>
+      <div id="sidebarList" class="sidebar-list"></div>
+    </aside>
+
+    <main id="mainContent" class="main"></main>
+  </div>
+
+  <!-- 全局搜索弹窗 -->
+  <div id="searchModal" class="modal-backdrop" onclick="if(event.target===this) window.WBApp.closeSearch()">
+    <div class="modal">
+      <div class="modal-head">
+        <span>🔍</span>
+        <input id="searchInput" class="modal-input" type="text" placeholder="搜索年份、公司、思想或任意正文句子..." />
+        <button class="btn" onclick="window.WBApp.closeSearch()">ESC</button>
+      </div>
+      <div class="modal-bar">
+        <span id="searchStatus">输入关键词开始检索</span>
+        <button id="loadFullBtn" class="btn" style="padding:3px 10px;font-size:12px" onclick="window.WBApp.enableFullSearch()">载入 137 万字全文检索</button>
+      </div>
+      <div id="searchResults" class="modal-results"></div>
+    </div>
+  </div>
+
+  <script src="data/index.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
